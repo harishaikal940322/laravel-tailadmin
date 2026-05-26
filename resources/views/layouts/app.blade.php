@@ -10,6 +10,7 @@
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 
     <!-- Alpine.js -->
     {{-- <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script> --}}
@@ -125,12 +126,17 @@
             @include('layouts.app-header')
             <!-- app header end -->
             <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+                {{-- Flash messages --}}
+                @if(session()->hasAny(['success','error','warning','info']))
+                    <x-flash-message />
+                @endif
                 @yield('content')
             </div>
         </div>
 
     </div>
 
+    @livewireScripts
 </body>
 
 @stack('scripts')
