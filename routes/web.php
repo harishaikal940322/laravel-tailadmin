@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use Livewire\Volt\Volt;
 
 // Auth routes (guest only)
 Route::middleware('guest')->group(function () {
@@ -66,6 +67,19 @@ Route::middleware('auth')->group(function () {
 Route::get('/error-404', function () {
     return view('pages.errors.error-404', ['title' => 'Error 404']);
 })->name('error-404');
+
+// Admin module routes (auth + super_admin or admin role)
+Route::middleware(['auth', 'role:super_admin|admin'])->group(function () {
+    // Users module
+    Volt::route('/admin/users',             'users.index' )->name('admin.users.index');
+    Volt::route('/admin/users/create',      'users.create')->name('admin.users.create');
+    Volt::route('/admin/users/{user}/edit', 'users.edit'  )->name('admin.users.edit');
+
+    // Roles & Permissions module
+    Volt::route('/admin/roles',             'roles.index' )->name('admin.roles.index');
+    Volt::route('/admin/roles/create',      'roles.create')->name('admin.roles.create');
+    Volt::route('/admin/roles/{role}/edit', 'roles.edit'  )->name('admin.roles.edit');
+});
 
 
 

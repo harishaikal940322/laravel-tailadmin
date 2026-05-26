@@ -83,9 +83,25 @@ class MenuHelper
         ];
     }
 
-    public static function getMenuGroups()
+    public static function getAdminNavItems()
     {
         return [
+            [
+                'icon' => 'user-profile',
+                'name' => 'Users',
+                'path' => '/admin/users',
+            ],
+            [
+                'icon' => 'authentication',
+                'name' => 'Roles & Permissions',
+                'path' => '/admin/roles',
+            ],
+        ];
+    }
+
+    public static function getMenuGroups()
+    {
+        $groups = [
             [
                 'title' => 'Menu',
                 'items' => self::getMainNavItems()
@@ -95,6 +111,16 @@ class MenuHelper
                 'items' => self::getOthersItems()
             ]
         ];
+
+        // Only show admin group to admins / super admins
+        if (auth()->check() && auth()->user()->hasAnyRole(['super_admin', 'admin'])) {
+            $groups[] = [
+                'title' => 'Administration',
+                'items' => self::getAdminNavItems(),
+            ];
+        }
+
+        return $groups;
     }
 
     public static function isActive($path)
